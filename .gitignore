@@ -1,0 +1,12 @@
+.DS_Store
+
+# Xcode / Swift
+build/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# Claude Code local settings
+.claude/settings.local.json
