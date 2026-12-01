@@ -1,0 +1,25 @@
+// Settings for the Minccino app target. Machine-specific values go in Local.xcconfig (untracked).
+
+PRODUCT_NAME = Minccino
+PRODUCT_BUNDLE_IDENTIFIER = com.minccino.app
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_VERSION = 6
+SDKROOT = macosx
+
+INFOPLIST_FILE = Minccino/Info.plist
+GENERATE_INFOPLIST_FILE = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+COMBINE_HIDPI_IMAGES = YES
+
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_APP_SANDBOX = NO
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+// No team set: sign ad hoc ("Sign to Run Locally"). With a team: Apple Development.
+MINCCINO_SIGN_IDENTITY_ = -
+CODE_SIGN_IDENTITY = $(MINCCINO_SIGN_IDENTITY_$(DEVELOPMENT_TEAM):default=Apple Development)
+
+#include? "Local.xcconfig"

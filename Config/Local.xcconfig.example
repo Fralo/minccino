@@ -1,0 +1,2 @@
+// Copy to Config/Local.xcconfig (untracked) and set your Apple team ID for a stable signature.
+DEVELOPMENT_TEAM =
