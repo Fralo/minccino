@@ -259,5 +259,9 @@ building the app.
   enabled while the system kept prompting. Clearing it with
   `tccutil reset Accessibility com.minccino.app` and granting again resolved it. A stable
   signing identity is still not set up.
-- Still open: the timing comparison and the launch-from-Finder check (T027), and the validity
-  period of a free development certificate.
+- Launch from Finder: reported working (T027). The timing comparison against a terminal call
+  was not reported.
+- Signing: the app is now signed with the owner's personal development team through
+  `Config/Local.xcconfig`, with the hardened runtime active. Whether the Accessibility grant
+  survives a rebuild with this identity, and how long the free certificate stays valid, have
+  not been observed yet.

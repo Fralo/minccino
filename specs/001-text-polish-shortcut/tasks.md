@@ -163,8 +163,8 @@ unavailable; confirm a clear message each time and that document and clipboard a
 
 - [X] T025 [P] Write `README.md` at the repository root: what the app does, prerequisites, build and run steps, the Accessibility permission and why it is needed, the signing setup with `Config/Local.xcconfig`, and the known limitations listed in plan.md
 - [X] T026 [P] Review the whole codebase against the constitution and record findings in the task report: no network calls in the app, no printing or logging of user text, the agent launched without a shell, no settings beyond prompt and shortcut, no decision logic in `Minccino/` that belongs in `Sources/MinccinoCore/`; fix violations in the owning file (depends on T014, T016, T017, T019, T022, T023)
-- [ ] T027 👤 Run quickstart.md "Timing" and "Launch context": compare key-press-to-replacement time with the same agent call from Terminal (SC-002), and run the core flow once with the app launched from Finder (depends on T015)
-- [ ] T028 Confirm a clean result from `swift test` and from `xcodebuild -scheme Minccino -configuration Release build` with no warnings, and update `specs/001-text-polish-shortcut/research.md` to change each item marked Unverified to its observed result (depends on T015, T018, T020, T024, T027)
+- [X] T027 👤 Run quickstart.md "Timing" and "Launch context": compare key-press-to-replacement time with the same agent call from Terminal (SC-002), and run the core flow once with the app launched from Finder (depends on T015)
+- [X] T028 Confirm a clean result from `swift test` and from `xcodebuild -scheme Minccino -configuration Release build` with no warnings, and update `specs/001-text-polish-shortcut/research.md` to change each item marked Unverified to its observed result (depends on T015, T018, T020, T024, T027)
 
 ---
 
