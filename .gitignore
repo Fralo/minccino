@@ -10,3 +10,6 @@ xcuserdata/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Local signing configuration
+Config/Local.xcconfig
