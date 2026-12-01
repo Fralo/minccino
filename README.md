@@ -5,6 +5,35 @@ Press the shortcut and it copies the selection, sends it with your prompt to the
 installed Claude Code CLI, and pastes the reply over the selection. Your clipboard is
 restored afterwards.
 
+## Install without Xcode
+
+You need macOS 14 or later and Claude Code installed and signed in (`echo hello | claude -p`
+prints a reply in Terminal). Then run:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fralo/minccino/main/scripts/install.sh | bash
+```
+
+The script downloads `Minccino.zip` from the latest GitHub release, puts `Minccino.app` in
+`/Applications`, and opens it. Allow it under System Settings → Privacy & Security →
+Accessibility when asked. Set `MINCCINO_VERSION=v0.1.0` to install a specific release, or
+`MINCCINO_DEST=~/Applications` to install somewhere else.
+
+Things to know about the released build:
+
+- It is signed ad hoc, not with an Apple developer certificate, and is not notarised. Use the
+  script rather than downloading the zip in a browser: a browser download is quarantined and
+  macOS will refuse to open the app.
+- Every release has a different signature, so after each update you have to allow
+  Accessibility again. The script clears the old entry for you.
+
+A release is published by pushing a tag that starts with `v` (for example `v0.1.0`); CI runs
+the tests, builds a universal app, and attaches the zip and the script to the release.
+
+## Build from source
+
+The sections below are for building Minccino yourself.
+
 ## Prerequisites
 
 - macOS 14 or later (so far built only on macOS 27.2, Apple silicon)
