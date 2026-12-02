@@ -269,3 +269,6 @@ building the app.
 **2026-12-02, checked by the project owner**
 
 - The items previously marked Unverified (1, 2, 3, 4, 5, 7, 8) were confirmed.
+- The manual checks of tasks T030, T031 and T032 (edge cases in a browser and an Electron
+  app, recorder rejection of modifier-less and reserved combinations, timing) were confirmed.
+- The first-launch Accessibility explanation (T029) was seen on screen.
