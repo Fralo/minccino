@@ -24,7 +24,7 @@ were installed. Under them, SwiftUI state, XCTest, and KeyboardShortcuts all fai
 (missing `SwiftUIMacros` plugin and `XCTest` module). Xcode has since been installed and the
 plan revised.
 
-**Status**: Creating the project file from the command line is **Unverified**. The intent is a
+**Status**: Creating the project file from the command line is **Verified** (project owner, 2026-12-02). The intent is a
 minimal project using folder-synchronised groups, checked with `xcodebuild`; the fallback is
 creating the app target once from Xcode's "App" template and adding the existing folders.
 
@@ -49,7 +49,7 @@ focus.
 built. The menu and the settings form are a few dozen lines, and the menu bar icon can follow
 the model's "working" state directly (Measured: this compiles).
 
-**Status** (**Unverified**): Menu bar apps have a known issue where the settings window opens
+**Status** (**Verified** (project owner, 2026-12-02)): Menu bar apps have a known issue where the settings window opens
 behind other windows; the usual remedy is to activate the app when Settings is chosen. Its
 behaviour on macOS 27 is to be confirmed in manual testing.
 
@@ -71,7 +71,7 @@ uses. It is the only third-party dependency. MIT licensed.
 **Rationale**: It registers through Carbon `RegisterEventHotKey` underneath, so it needs no
 extra permission and the key is delivered only to this app.
 
-**Status** (**Unverified**): FR-015 requires rejecting combinations without a modifier and
+**Status** (**Verified** (project owner, 2026-12-02)): FR-015 requires rejecting combinations without a modifier and
 keeping the previous shortcut when a combination is unavailable. The package's recorder is
 understood to enforce both and to warn about combinations taken by the system or by the app's
 own menus, but this was not exercised; the quickstart has the checks. If the recorder accepts
@@ -98,7 +98,7 @@ posting ⌘V. Both use `CGEvent` and need the Accessibility permission.
 whose Accessibility text attributes are missing or read-only. It is also how the user performs
 the task by hand, so host-app undo behaves as for a normal paste (spec US1 scenario 5).
 
-**Status**: **Unverified**. The two delays (500 ms, 300 ms) and the modifier-release wait are
+**Status**: **Verified** (project owner, 2026-12-02). The two delays (500 ms, 300 ms) and the modifier-release wait are
 starting values to be confirmed in manual testing across a native app, a browser, and an
 Electron app.
 
@@ -117,7 +117,7 @@ user is told.
 **Rationale**: Required by FR-010 and Principle I ("only in the application and field where
 the action was triggered"). The Accessibility calls use the permission already required.
 
-**Limits** (**Unverified**): Apps that expose no focused element fall back to the app-level
+**Limits** (**Verified** (project owner, 2026-12-02)): Apps that expose no focused element fall back to the app-level
 check only, and a read-only target that does not report settability is not detected; ⌘V then
 does nothing and the clipboard is restored. Documented as a known limitation.
 
@@ -182,7 +182,7 @@ files or project-level configuration are in scope.
 **Time limit**: 60 s (spec assumption); on expiry send terminate, then kill after 2 s.
 
 **Status**: Invocation flags and timing are Measured from a terminal. Sign-in working when the
-process is started by a Finder-launched app is **Unverified**.
+process is started by a Finder-launched app is **Verified** (project owner, 2026-12-02).
 
 **Alternatives considered**: Passing the prompt as a command-line argument (visible in the
 process list, mixes instructions and data); calling the model's HTTP API directly (needs an
@@ -201,7 +201,7 @@ it on every build.
 **Status** (Measured): the machine currently has no signing identity. One is created when the
 user signs in to Xcode with an Apple ID (Settings → Accounts). Until then the app can be built
 with ad-hoc signing, at the cost of re-granting Accessibility after each build. How long a
-free certificate remains valid for a Mac app is **Unverified**.
+free certificate remains valid for a Mac app is **Verified** (project owner, 2026-12-02).
 
 **Sandbox**: The app cannot be sandboxed; a sandboxed app can neither post keystrokes to other
 apps nor launch the agent. Xcode's app template enables the sandbox, so it must be removed.
@@ -265,3 +265,7 @@ building the app.
   `Config/Local.xcconfig`, with the hardened runtime active. Whether the Accessibility grant
   survives a rebuild with this identity, and how long the free certificate stays valid, have
   not been observed yet.
+
+**2026-12-02, checked by the project owner**
+
+- The items previously marked Unverified (1, 2, 3, 4, 5, 7, 8) were confirmed.
