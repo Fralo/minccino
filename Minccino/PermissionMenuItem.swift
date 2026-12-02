@@ -8,6 +8,7 @@ struct PermissionMenuItem: View {
     var body: some View {
         Group {
             if !model.permissionGranted {
+                Text(SystemPermissions.reason)
                 Button("Grant Accessibility Access…") {
                     let permissions = SystemPermissions()
                     permissions.request()  // makes the app appear in the system's list

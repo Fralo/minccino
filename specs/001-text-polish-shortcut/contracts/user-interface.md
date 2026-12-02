@@ -58,7 +58,9 @@ Each failure cause has its own wording, so the user can tell them apart (SC-009)
 
 ## First launch
 
-1. If Accessibility access is missing, the system's own permission prompt is requested once
-   and the menu shows "Grant Accessibility Access…" (FR-017).
+1. If Accessibility access is missing, a message explains why it is needed
+   ("Minccino needs Accessibility access to copy your selected text and paste the polished
+   version back."), the system's own permission prompt is requested once, and the menu shows
+   the same explanation above "Grant Accessibility Access…" (FR-017).
 2. The app re-checks the permission each time the shortcut is pressed and each time the menu
    opens, so granting it takes effect without relaunching.

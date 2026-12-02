@@ -71,6 +71,12 @@ plan; it was dropped once the package could be built. Details in research item 3
 **Post-design re-check (after Phase 1 and after the revision)**: Pass. No violations to
 justify.
 
+**Distribution**: `scripts/install.sh` and the tag-triggered release job in
+`.github/workflows/ci.yml` are kept so the app can be installed without Xcode. They are build
+tooling, not app features: the app itself is unchanged by them. The script clears the quarantine
+flag (the build is ad-hoc signed, not notarised) and resets the Accessibility grant, because each
+release has a new signature and macOS would otherwise show a stale grant as enabled.
+
 Known gaps that are limitations, not violations (recorded in research and quickstart):
 
 - Field-level target confirmation falls back to app-level in apps that expose no focused

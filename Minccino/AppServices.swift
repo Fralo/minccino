@@ -30,8 +30,10 @@ enum AppServices {
         }
 
         // The system's permission dialog needs a running application, so ask after launch.
+        // Its own text does not say why, so show the reason alongside it (Principle II, FR-017).
         if !permissions.isGranted {
             Task { @MainActor in
+                ToastPanel.show(SystemPermissions.reason)
                 permissions.request()
             }
         }
